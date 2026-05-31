@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Level Pengiriman — PT. Bukit Inti Makmur Abadi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Roboto',sans-serif;-webkit-tap-highlight-color:transparent}
+  html,body{background:#e8ecf5}
+  body{padding:14px;min-height:100vh}
+  .dash{background:#f0f2f7;border-radius:14px;overflow:hidden;border:1px solid #d1d9ee;max-width:1100px;margin:0 auto;box-shadow:0 4px 24px rgba(15,37,128,.08)}
+
+  .hdr{background:#0f2580;padding:14px 18px 12px;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden}
+  .hdr-deco{position:absolute;top:0;right:0;height:100%;width:90px;overflow:hidden;pointer-events:none}
+  .hdr-info{flex:1;min-width:0}
+  .hdr-info h1{font-size:15px;font-weight:700;color:#fff;line-height:1.3;letter-spacing:.01em}
+  .hdr-info p{font-size:10.5px;color:#a9c0f5;margin-top:3px;font-weight:400}
+  .hdr-div{width:1px;height:46px;background:rgba(255,255,255,.25);flex-shrink:0}
+  .logo-badge{background:#fff;border-radius:8px;padding:6px 9px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+
+  .wave-strip{height:16px;background:#0f2580;position:relative;overflow:hidden}
+
+  .ctrl-panel{background:#fff;padding:12px 16px 10px;border-bottom:1px solid #dde3f0}
+  .ctrl-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:9px}
+  .ctrl-row:last-child{margin-bottom:0}
+  .lbl{font-size:10px;font-weight:700;color:#0f2580;text-transform:uppercase;letter-spacing:.08em;width:62px;flex-shrink:0}
+  .actions{display:flex;gap:5px;margin-left:4px}
+  .mini{font-size:10px;font-weight:500;padding:3px 9px;border:1px solid #d0d8ea;border-radius:13px;cursor:pointer;background:#fff;color:#7a8aaa;transition:all .12s}
+  .mini:hover,.mini:active{border-color:#0f2580;color:#0f2580}
+  .pill{font-size:11.5px;font-weight:700;padding:5px 12px;border:1.5px solid #c5cfe8;border-radius:18px;cursor:pointer;background:#f5f7fc;color:#5a6a9a;transition:all .13s;white-space:nowrap;line-height:1.3}
+  .pill:hover{border-color:#0f2580;color:#0f2580;background:#eef1fb}
+  .seg-on{background:#0f2580!important;border-color:#0f2580!important;color:#fff!important}
+  .dep-on{background:#1a8f3c!important;border-color:#1a8f3c!important;color:#fff!important}
+  .lt-on{color:#fff!important;border-color:transparent!important}
+
+  .chart-zone{background:#fff;padding:14px 16px 6px}
+  .chart-wrap{position:relative;width:100%;height:360px}
+  .leg-wrap{background:#fff;display:flex;flex-wrap:wrap;gap:6px 16px;padding:6px 16px 14px;font-size:11px;font-weight:500;color:#3a4a70}
+  .li{display:flex;align-items:center;gap:5px}
+  .lbar{width:18px;height:2.5px;border-radius:1px;flex-shrink:0}
+  .empty-note{background:#fff;text-align:center;padding:0 16px 14px;font-size:12px;color:#9aa6c0;font-style:italic}
+
+  .ftr{background:#0f2580;padding:9px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .ftr-txt{font-size:9.5px;color:#a9c0f5;font-weight:400}
+  .ftr-dots{display:flex;gap:4px;align-items:center}
+  .dot{width:7px;height:7px;border-radius:50%}
+
+  @media (max-width:600px){
+    body{padding:8px}
+    .dash{border-radius:11px}
+    .hdr{padding:12px 14px 10px;gap:11px}
+    .hdr-info h1{font-size:12.5px}
+    .hdr-info p{font-size:9px}
+    .logo-badge{padding:5px 7px}
+    .hdr-deco{width:60px}
+    .ctrl-panel{padding:10px 12px 8px}
+    .ctrl-row{gap:5px;margin-bottom:8px}
+    .lbl{width:100%;margin-bottom:1px}
+    .pill{font-size:11px;padding:5px 11px}
+    .chart-zone{padding:12px 10px 4px}
+    .chart-wrap{height:300px}
+    .leg-wrap{padding:5px 12px 12px;gap:5px 12px;font-size:10.5px}
+    .ftr-txt{font-size:9px}
+  }
+  @media (min-width:601px) and (max-width:900px){
+    .chart-wrap{height:340px}
+  }
+</style>
+</head>
+<body>
+
+<div class="dash">
+
+  <div class="hdr">
+    <div class="logo-badge">
+      <svg width="44" height="44" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo PT. Bukit Inti Makmur Abadi">
+        <rect x="6" y="14" width="13" height="72" rx="2" fill="#1f4ee0"/>
+        <path d="M30 14 H44 V86 H30 Z" fill="#2aa92f"/>
+        <path d="M44 28 H60 Q70 28 70 37 Q70 46 60 46 H44 Z" fill="#2aa92f"/>
+        <path d="M44 56 H62 Q73 56 73 67 Q73 76 62 76 H44 Z" fill="#2aa92f"/>
+        <path d="M30 14 H62 Q84 14 84 36 Q84 50 70 50 Q86 50 86 70 Q86 86 62 86 H30 V72 H60 Q72 72 72 66 Q72 60 60 60 H44 V40 H58 Q70 40 70 34 Q70 28 58 28 H30 Z" fill="#1f4ee0"/>
+      </svg>
+    </div>
+    <div class="hdr-div"></div>
+    <div class="hdr-info">
+      <h1>Service Level Pengiriman &mdash; Region Jawa Barat</h1>
+      <p>PT. Bukit Inti Makmur Abadi &nbsp;&bull;&nbsp; Jan &ndash; Mei 2026 &nbsp;&bull;&nbsp; Excl. Minggu &amp; Libur</p>
+    </div>
+    <svg class="hdr-deco" viewBox="0 0 90 60" preserveAspectRatio="none">
+      <path d="M90 0 Q55 15 70 40 Q80 55 60 60 L90 60Z" fill="#1a8f3c" opacity=".5"/>
+      <path d="M90 5 Q65 22 78 46 Q85 57 70 60 L90 60Z" fill="#ffffff" opacity=".15"/>
+    </svg>
+  </div>
+
+  <div class="wave-strip">
+    <svg viewBox="0 0 680 16" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;bottom:0;left:0;width:100%;height:16px">
+      <path d="M0 16 L0 8 Q60 0 130 7 Q210 16 290 6 Q370 0 450 8 Q540 16 620 6 Q655 3 680 8 L680 16Z" fill="#1a8f3c"/>
+      <path d="M0 16 L0 12 Q70 6 150 11 Q240 16 330 10 Q420 5 510 11 Q600 16 680 10 L680 16Z" fill="#ffffff" opacity=".22"/>
+    </svg>
+  </div>
+
+  <div class="ctrl-panel">
+    <div class="ctrl-row">
+      <span class="lbl">Segmen</span>
+      <button class="pill seg-on" data-seg="ALL">Semua</button>
+      <button class="pill" data-seg="LMT">LMT</button>
+      <button class="pill" data-seg="NKA">NKA</button>
+      <button class="pill" data-seg="GT">GT</button>
+    </div>
+    <div class="ctrl-row">
+      <span class="lbl">Depo</span>
+      <button class="pill dep-on" data-depo="JABAR">All Jabar</button>
+      <button class="pill" data-depo="BANDUNG">Bandung</button>
+      <button class="pill" data-depo="CIREBON">Cirebon</button>
+      <button class="pill" data-depo="PURWAKARTA">Purwakarta</button>
+      <button class="pill" data-depo="SUKABUMI">Sukabumi</button>
+      <button class="pill" data-depo="TASIKMALAYA">Tasikmalaya</button>
+    </div>
+    <div class="ctrl-row">
+      <span class="lbl">Lead time</span>
+      <button class="pill lt-on" data-lt="H+0">H+0</button>
+      <button class="pill lt-on" data-lt="H+1">H+1</button>
+      <button class="pill lt-on" data-lt="H+2">H+2</button>
+      <button class="pill lt-on" data-lt="H+3">H+3</button>
+      <button class="pill lt-on" data-lt="H+4">H+4</button>
+      <button class="pill lt-on" data-lt="H+5">H+5</button>
+      <button class="pill lt-on" data-lt="H+6">H+6</button>
+      <button class="pill lt-on" data-lt="H+7">H+7</button>
+      <button class="pill lt-on" data-lt="&gt;H+8">&gt;H+8</button>
+      <span class="actions">
+        <button class="mini" id="lt-all">Semua</button>
+        <button class="mini" id="lt-none">Kosongkan</button>
+      </span>
+    </div>
+  </div>
+
+  <div class="chart-zone">
+    <div class="chart-wrap">
+      <canvas id="mc" role="img" aria-label="Grafik service level pengiriman PT. Bukit Inti Makmur Abadi Region Jabar Jan–Mei 2026."></canvas>
+    </div>
+  </div>
+
+  <div id="leg" class="leg-wrap"></div>
+  <div id="empty" class="empty-note" style="display:none">Pilih minimal satu depo dan satu lead time untuk menampilkan grafik</div>
+
+  <div class="ftr">
+    <span class="ftr-txt">Lead time: Order Date vs Invoice Date &nbsp;&bull;&nbsp; Retur (SRI) dikecualikan &nbsp;&bull;&nbsp; Excl. Minggu &amp; Libur Nasional</span>
+    <div class="ftr-dots">
+      <div class="dot" style="background:#1a8f3c"></div>
+      <div class="dot" style="background:#fff;opacity:.5"></div>
+      <div class="dot" style="background:#1a8f3c;opacity:.6"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const DATA={"ALL":{"JABAR":{"H+0":[3.75,4.1,2.07,16.84,4.41],"H+1":[3.94,3.89,7.08,22.1,33.28],"H+2":[48.19,56.92,50.13,59.26,59.48],"H+3":[29.5,29.05,28.4,0.97,1.6],"H+4":[12.41,4.34,1.68,0.45,0.69],"H+5":[0.95,0.85,1.28,0.17,0.34],"H+6":[0.3,0.24,0.45,0.12,0.12],"H+7":[0.17,0.21,0.42,0.03,0.05],">H+8":[0.79,0.38,8.49,0.05,0.04]},"BANDUNG":{"H+0":[3.03,3.44,4.34,17.56,7.86],"H+1":[4.37,4.77,11.4,23.22,35.33],"H+2":[48.23,57.19,47.97,56.93,52.18],"H+3":[27.97,26.69,26.76,1.07,2.34],"H+4":[12.76,5.05,2.77,0.76,1.28],"H+5":[1.47,1.21,0.97,0.16,0.74],"H+6":[0.31,0.57,0.52,0.21,0.18],"H+7":[0.35,0.48,0.37,0.03,0.04],">H+8":[1.51,0.6,4.89,0.06,0.05]},"CIREBON":{"H+0":[0,0.38,0,17.54,1.3],"H+1":[7.76,3.91,5.47,20.86,28.9],"H+2":[52.71,62.85,48.79,58.56,67.05],"H+3":[24.82,28.63,26.32,0.78,1.62],"H+4":[11.93,3.07,1.11,0.92,0.41],"H+5":[1.54,0.69,0.61,0.57,0],"H+6":[0.95,0,0.1,0.35,0.32],"H+7":[0.07,0.08,0.1,0.14,0.24],">H+8":[0.22,0.38,17.51,0.28,0.16]},"PURWAKARTA":{"H+0":[13.57,13.62,0.44,11.18,1.33],"H+1":[1.2,2.28,3.55,21.62,32.61],"H+2":[45.85,52.24,53.37,66.93,65.67],"H+3":[27.72,29.19,34.2,0.27,0.33],"H+4":[11.04,2.58,0.52,0,0.06],"H+5":[0.62,0.08,1.11,0,0],"H+6":[0,0,0,0,0],"H+7":[0,0,0.96,0,0],">H+8":[0,0,5.85,0,0]},"SUKABUMI":{"H+0":[0.28,0.84,0.63,18.79,3.07],"H+1":[5.34,5.58,4.03,21.39,34.96],"H+2":[45.95,55.89,50,56.73,58.75],"H+3":[34.21,31.47,25.6,2.47,2.43],"H+4":[13.33,5.21,1.95,0.27,0.58],"H+5":[0.22,0.37,3.84,0.31,0.11],"H+6":[0.39,0,1.32,0,0.05],"H+7":[0.11,0,0.69,0.04,0.05],">H+8":[0.17,0.63,11.95,0,0]},"TASIKMALAYA":{"H+0":[0.3,0.55,0.5,17.84,1.16],"H+1":[1.92,1.8,3.3,21.14,29.73],"H+2":[49.7,58.66,53.77,60.87,69.07],"H+3":[34.67,33.35,31.65,0.15,0.04],"H+4":[12.5,4.39,0,0,0],"H+5":[0.15,1.25,0.06,0,0],"H+6":[0.05,0,0,0,0],"H+7":[0,0,0,0,0],">H+8":[0.71,0,10.72,0,0]}},"LMT":{"JABAR":{"H+0":[0.38,1.29,0,17.23,2.99],"H+1":[7.43,6.51,7.04,23.14,32.75],"H+2":[42.34,45.29,48.48,55.82,59.81],"H+3":[25.75,30.51,28.93,2.42,2.64],"H+4":[16.52,8.54,6.35,0.95,1.32],"H+5":[2.03,4.2,3.03,0.06,0.42],"H+6":[1.2,1.22,0.98,0.13,0],"H+7":[0.3,0.95,0,0.13,0],">H+8":[4.05,1.49,5.18,0.13,0.07]},"BANDUNG":{"H+0":[0.86,0.61,0,18.13,6.37],"H+1":[7.78,13.85,19.88,24.9,32.03],"H+2":[39.74,24.85,34.16,45.62,49.49],"H+3":[17.49,24.64,19.57,6.97,6.98],"H+4":[19.01,17.11,18.01,2.99,3.7],"H+5":[4.1,8.35,4.66,0.2,1.23],"H+6":[1.3,3.67,3.11,0.4,0],"H+7":[0.86,2.85,0,0.4,0],">H+8":[8.86,4.07,0.62,0.4,0.21]},"CIREBON":{"H+0":[0,1.34,0,16.16,0],"H+1":[19.55,0,1.25,17.47,29.67],"H+2":[43.64,61.16,60,65.94,70.33],"H+3":[18.64,33.93,34.38,0.44,0],"H+4":[13.18,3.57,0,0,0],"H+5":[0.45,0,0,0,0],"H+6":[4.09,0,0,0,0],"H+7":[0,0,0,0,0],">H+8":[0.45,0,4.38,0,0]},"PURWAKARTA":{"H+0":[0,6.8,0,12.03,3.25],"H+1":[6.54,7.48,3.19,27.82,35.71],"H+2":[30.84,44.9,43.62,59.4,57.79],"H+3":[43.93,36.05,51.06,0.75,2.6],"H+4":[13.08,4.76,1.06,0,0.65],"H+5":[5.61,0,0,0,0],"H+6":[0,0,0,0,0],"H+7":[0,0,0,0,0],">H+8":[0,0,1.06,0,0]},"SUKABUMI":{"H+0":[0.7,1.17,0,17.98,1.45],"H+1":[5.63,1.17,0,25.28,35.51],"H+2":[35.92,46.2,50.72,56.18,63.04],"H+3":[36.62,42.11,30.43,0.56,0],"H+4":[21.13,8.19,4.35,0,0],"H+5":[0,0,10.87,0,0],"H+6":[0,0,0,0,0],"H+7":[0,0,0,0,0],">H+8":[0,1.17,3.62,0,0]},"TASIKMALAYA":{"H+0":[0,0.23,0,17.89,1.21],"H+1":[1.25,3.39,0.97,22.03,33.41],"H+2":[50,59.73,57.93,60.08,65.38],"H+3":[30.5,28.96,28.48,0,0],"H+4":[14.75,2.94,0,0,0],"H+5":[0.25,4.75,0.32,0,0],"H+6":[0.25,0,0,0,0],"H+7":[0,0,0,0,0],">H+8":[3,0,12.3,0,0]}},"NKA":{"JABAR":{"H+0":[0.96,2.21,1.36,21.25,10.05],"H+1":[16.53,28.91,32.78,29.35,36.51],"H+2":[29.78,25.59,22.21,30.54,29.52],"H+3":[21.04,19.36,14.2,6.24,9.03],"H+4":[9.84,8.85,11.33,6.24,7],"H+5":[10.52,7.19,8.76,3.19,4.71],"H+6":[2.73,2.07,2.11,2.12,1.91],"H+7":[2.19,1.94,2.11,0.4,0.76],">H+8":[6.42,3.87,5.14,0.66,0.51]},"BANDUNG":{"H+0":[1.52,2.76,2.03,21.23,9.92],"H+1":[18.83,31.72,38.73,30.59,37.19],"H+2":[26.41,20.46,19.75,32.88,26.03],"H+3":[21.21,19.54,14.68,4.11,8.68],"H+4":[8.66,9.43,11.39,6.39,8.06],"H+5":[9.96,6.44,6.08,2.05,7.23],"H+6":[1.95,3.45,2.78,2.51,2.07],"H+7":[2.81,2.99,3.29,0,0.41],">H+8":[8.66,3.22,1.27,0.23,0.41]},"CIREBON":{"H+0":[0,0,0,21.32,8.46],"H+1":[9.47,25.66,30.88,32.35,38.46],"H+2":[30.53,29.2,26.47,15.44,32.31],"H+3":[21.05,25.66,7.35,7.35,10],"H+4":[13.68,7.08,16.18,9.56,3.85],"H+5":[17.89,7.96,8.82,5.88,0],"H+6":[4.21,0,1.47,3.68,3.08],"H+7":[1.05,0.88,1.47,1.47,2.31],">H+8":[2.11,3.54,7.35,2.94,1.54]},"PURWAKARTA":{"H+0":[0,0,0,13.33,7.14],"H+1":[19.23,38.71,50,26.67,35.71],"H+2":[11.54,19.35,14.29,43.33,50],"H+3":[19.23,32.26,25,16.67,7.14],"H+4":[19.23,3.23,7.14,0,0],"H+5":[30.77,6.45,3.57,0,0],"H+6":[0,0,0,0,0],"H+7":[0,0,0,0,0],">H+8":[0,0,0,0,0]},"SUKABUMI":{"H+0":[0,0,0,20.69,11.83],"H+1":[13.54,22.73,14.53,21.84,30.11],"H+2":[42.71,30.68,17.95,29.89,27.96],"H+3":[16.67,13.64,14.53,11.49,13.98],"H+4":[10.42,13.64,14.53,6.9,11.83],"H+5":[4.17,7.95,23.08,8.05,2.15],"H+6":[7.29,0,1.71,0,1.08],"H+7":[2.08,0,0,1.15,1.08],">H+8":[3.12,11.36,13.68,0,0]},"TASIKMALAYA":{"H+0":[0,7.14,1.85,25.81,13.73],"H+1":[13.21,17.86,22.22,25.81,37.25],"H+2":[43.4,53.57,48.15,41.94,47.06],"H+3":[28.3,7.14,12.96,6.45,1.96],"H+4":[7.55,3.57,0,0,0],"H+5":[3.77,10.71,0,0,0],"H+6":[0,0,0,0,0],"H+7":[0,0,0,0,0],">H+8":[3.77,0,14.81,0,0]}},"GT":{"JABAR":{"H+0":[4.26,4.28,2.07,16.53,4.18],"H+1":[1.99,1.53,4.41,21.52,33.11],"H+2":[51.16,61.71,53.9,61.45,61.68],"H+3":[30.1,28.92,28.98,0.46,0.9],"H+4":[12.31,3.55,0.26,0.03,0.13],"H+5":[0.16,0.01,0.42,0,0],"H+6":[0.02,0,0.25,0,0],"H+7":[0,0,0.32,0,0],">H+8":[0,0,9.39,0.01,0]},"BANDUNG":{"H+0":[3.35,3.67,4.83,17.2,7.8],"H+1":[2.02,1.06,7.02,22.44,35.48],"H+2":[51.66,64.07,52.99,60.02,55.23],"H+3":[29.96,27.74,29.22,0.25,1.18],"H+4":[12.62,3.44,0.25,0.08,0.31],"H+5":[0.34,0.02,0,0,0],"H+6":[0.04,0,0,0,0],"H+7":[0,0,0,0,0],">H+8":[0,0,5.7,0.02,0]},"CIREBON":{"H+0":[0,0,0,17.35,0.58],"H+1":[1.24,0,0,20.11,27.22],"H+2":[58.95,69.13,50.35,62.54,71.38],"H+3":[28.02,28.64,27.58,0,0.82],"H+4":[11.58,2.24,0,0,0],"H+5":[0.21,0,0,0,0],"H+6":[0,0,0,0,0],"H+7":[0,0,0,0,0],">H+8":[0,0,22.07,0,0]},"PURWAKARTA":{"H+0":[14.88,14.57,0,11.09,1.05],"H+1":[0.76,1.44,2.55,21.14,32.26],"H+2":[49.97,57.43,60.44,67.77,66.69],"H+3":[22.84,23.92,27.07,0,0],"H+4":[11.55,2.64,0.36,0,0],"H+5":[0,0,1.28,0,0],"H+6":[0,0,0,0,0],"H+7":[0,0,1.19,0,0],">H+8":[0,0,7.11,0,0]},"SUKABUMI":{"H+0":[0.06,0,0,18.78,2.71],"H+1":[4.47,4.69,3.36,21.02,35.18],"H+2":[47.31,58.91,53.05,57.96,60.12],"H+3":[35.15,31.96,26.41,2.24,1.99],"H+4":[13.01,4.44,0.61,0,0],"H+5":[0,0,1.37,0,0],"H+6":[0,0,1.45,0,0],"H+7":[0,0,0.84,0,0],">H+8":[0,0,12.9,0,0]},"TASIKMALAYA":{"H+0":[0,0,0,17.58,0.79],"H+1":[1.46,0.79,2.85,20.77,28.65],"H+2":[50.17,58.73,53.41,61.64,70.56],"H+3":[36.23,35.65,33.58,0,0],"H+4":[12.14,4.83,0,0,0],"H+5":[0,0,0,0,0],"H+6":[0,0,0,0,0],"H+7":[0,0,0,0,0],">H+8":[0,0,10.16,0,0]}}};
+
+const MO=['Jan','Feb','Mar','Apr','Mei'];
+const BK=['H+0','H+1','H+2','H+3','H+4','H+5','H+6','H+7','>H+8'];
+const DEP=['JABAR','BANDUNG','CIREBON','PURWAKARTA','SUKABUMI','TASIKMALAYA'];
+const DEP_LABEL={'JABAR':'All Jabar','BANDUNG':'Bandung','CIREBON':'Cirebon','PURWAKARTA':'Purwakarta','SUKABUMI':'Sukabumi','TASIKMALAYA':'Tasikmalaya'};
+
+const LT_ST=[
+  {c:'#0f2580',d:[]},{c:'#1a8f3c',d:[6,3]},{c:'#e03131',d:[2,2]},
+  {c:'#7c3aed',d:[8,4]},{c:'#0891b2',d:[2,4]},{c:'#d97706',d:[10,3]},
+  {c:'#db2777',d:[3,3]},{c:'#0d9488',d:[7,3,2,3]},{c:'#4b5563',d:[2,2,6,2]},
+];
+const PT=['circle','triangle','rect','rectRot','cross','star','crossRot','circle','triangle'];
+const DEP_DASH={'JABAR':[],'BANDUNG':[6,3],'CIREBON':[2,2],'PURWAKARTA':[8,4],'SUKABUMI':[2,4],'TASIKMALAYA':[10,3]};
+
+let cS='ALL';
+let cDep=new Set(['JABAR']);
+let cL=new Set(BK);
+
+const isMobile=window.matchMedia('(max-width:600px)').matches;
+
+const chart=new Chart(document.getElementById('mc').getContext('2d'),{
+  type:'line',data:{labels:MO,datasets:[]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    interaction:{mode:'nearest',intersect:false},
+    plugins:{
+      legend:{display:false},
+      tooltip:{
+        backgroundColor:'#0f2580',titleColor:'#a9c0f5',bodyColor:'#fff',
+        borderColor:'#1a8f3c',borderWidth:1,padding:10,
+        titleFont:{size:11,weight:'bold',family:'Roboto'},bodyFont:{size:11,family:'Roboto'},
+        callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toFixed(1)+'%'}
+      }
+    },
+    scales:{
+      x:{ticks:{font:{size:isMobile?10:11,weight:'500',family:'Roboto'},color:'#0f2580',autoSkip:false},grid:{color:'rgba(15,37,128,.07)'},border:{color:'rgba(15,37,128,.2)'}},
+      y:{min:0,ticks:{font:{size:isMobile?10:11,weight:'500',family:'Roboto'},color:'#0f2580',callback:v=>v+'%'},grid:{color:'rgba(15,37,128,.07)'},border:{color:'rgba(15,37,128,.2)'}}
+    }
+  }
+});
+
+function redraw(){
+  const activeL=BK.filter(bk=>cL.has(bk));
+  const activeD=DEP.filter(d=>cDep.has(d));
+  const multiDep=activeD.length>1;
+  const ds=[];
+  activeD.forEach(dep=>{
+    const dd=DATA[cS][dep];
+    activeL.forEach(bk=>{
+      const i=BK.indexOf(bk);
+      ds.push({
+        label:multiDep?DEP_LABEL[dep]+' \u00b7 '+bk:bk,
+        data:dd[bk],
+        borderColor:LT_ST[i].c,
+        backgroundColor:LT_ST[i].c,
+        borderDash:multiDep?DEP_DASH[dep]:LT_ST[i].d,
+        pointStyle:PT[i],
+        pointRadius:multiDep?3:(isMobile?3.5:5),
+        pointHoverRadius:6,
+        borderWidth:2.2,
+        tension:0.35,
+        fill:false
+      });
+    });
+  });
+  chart.data.datasets=ds;
+  chart.update();
+
+  const leg=document.getElementById('leg');
+  if(multiDep){
+    let html='';
+    activeD.forEach(dep=>{
+      html+='<span class="li" style="font-weight:700;color:#0f2580;margin-right:2px">'+DEP_LABEL[dep]+':</span>';
+      activeL.forEach(bk=>{
+        const i=BK.indexOf(bk);
+        html+='<span class="li"><span class="lbar" style="background:'+LT_ST[i].c+'"></span>'+bk+'</span>';
+      });
+    });
+    leg.innerHTML=html;
+  }else{
+    leg.innerHTML=activeL.map(bk=>{
+      const i=BK.indexOf(bk);
+      return'<span class="li"><span class="lbar" style="background:'+LT_ST[i].c+'"></span>'+bk+'</span>';
+    }).join('');
+  }
+  document.getElementById('empty').style.display=(activeL.length===0||activeD.length===0)?'block':'none';
+}
+
+document.querySelectorAll('[data-seg]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-seg]').forEach(x=>x.classList.remove('seg-on'));
+  b.classList.add('seg-on'); cS=b.dataset.seg; redraw();
+}));
+
+document.querySelectorAll('[data-depo]').forEach(b=>b.addEventListener('click',()=>{
+  const d=b.dataset.depo;
+  if(cDep.has(d)) cDep.delete(d); else cDep.add(d);
+  b.classList.toggle('dep-on',cDep.has(d));
+  redraw();
+}));
+
+function styleLt(btn,on){
+  const bk=btn.dataset.lt;
+  if(on){
+    btn.classList.add('lt-on');
+    const c=LT_ST[BK.indexOf(bk)].c;
+    btn.style.background=c;btn.style.borderColor=c;btn.style.color='#fff';
+  }else{
+    btn.classList.remove('lt-on');
+    btn.style.background='';btn.style.borderColor='';btn.style.color='';
+  }
+}
+
+document.querySelectorAll('[data-lt]').forEach(b=>{
+  styleLt(b,true);
+  b.addEventListener('click',()=>{
+    const bk=b.dataset.lt;
+    if(cL.has(bk)) cL.delete(bk); else cL.add(bk);
+    styleLt(b,cL.has(bk));
+    redraw();
+  });
+});
+
+document.getElementById('lt-all').addEventListener('click',()=>{
+  cL=new Set(BK);
+  document.querySelectorAll('[data-lt]').forEach(b=>styleLt(b,true));
+  redraw();
+});
+document.getElementById('lt-none').addEventListener('click',()=>{
+  cL=new Set();
+  document.querySelectorAll('[data-lt]').forEach(b=>styleLt(b,false));
+  redraw();
+});
+
+redraw();
+</script>
+
+</body>
+</html>
